@@ -1,0 +1,16 @@
+{
+  "method": "raidionics",
+  "regions": {
+    "WT": [
+      1
+    ]
+  },
+  "rationale": {
+    "WT": "Raidionics lower-grade-glioma model segments the FLAIR-hyperintense tumour extent; closest NeuroGuard equivalent is WT = labels {1,2,4}."
+  },
+  "not_comparable": {
+    "TC": "No tumour-core output for LGG in the default model; HGG/GBM models segment the T1-Gd tumour (enhancing + necrotic) which approximates TC, but this must be verified per model before use.",
+    "ET": "No separate enhancing-tumour label in the default preoperative glioma output."
+  },
+  "verified": false
+}

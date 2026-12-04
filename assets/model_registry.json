@@ -1,0 +1,93 @@
+{
+  "model_name": "BraTS MRI segmentation",
+  "model_version": "0.5.4",
+  "task": "Multimodal Brain Tumor Subregion Segmentation",
+  "source_repository": "https://huggingface.co/MONAI/brats_mri_segmentation",
+  "repository_id": "MONAI/brats_mri_segmentation",
+  "repository_revision": "370f7f9d062745fbac445e7fe6d6616d35df04ec",
+  "checkpoint_path": "assets/monai_bundle/models/model.pt",
+  "checkpoint_sha256": "860ccb3f1c21c99d0410ad8a1ac4ef6b8fab60cec0a503b0ba42675741a750ae",
+  "checkpoint_size_bytes": 18840620,
+  "architecture": {
+    "_target_": "SegResNet",
+    "blocks_down": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "blocks_up": [
+      1,
+      1,
+      1
+    ],
+    "init_filters": 16,
+    "in_channels": 4,
+    "out_channels": 3,
+    "dropout_prob": 0.2
+  },
+  "input_modality_order": [
+    "T1c",
+    "T1",
+    "T2",
+    "FLAIR"
+  ],
+  "input_modality_keys": [
+    "t1ce",
+    "t1",
+    "t2",
+    "flair"
+  ],
+  "preprocessing": {
+    "_target_": "Compose",
+    "transforms": [
+      {
+        "_target_": "LoadImaged",
+        "keys": "@image_key",
+        "image_only": false
+      },
+      {
+        "_target_": "NormalizeIntensityd",
+        "keys": "@image_key",
+        "nonzero": true,
+        "channel_wise": true
+      }
+    ]
+  },
+  "preprocessing_version": "bundle-0.5.4",
+  "inference_settings": {
+    "inferer": "SlidingWindowInferer",
+    "roi_size": [
+      240,
+      240,
+      160
+    ],
+    "sw_batch_size": 1,
+    "overlap": 0.5,
+    "amp": true,
+    "sigmoid": true,
+    "threshold": 0.5,
+    "label_mapping_func": "$lambda x: torch.where(x[[2]] > 0, 4, torch.where(x[[0]] > 0, 1, torch.where(x[[1]] > 0, 2, 0)))",
+    "normalize_nonzero": true,
+    "normalize_channel_wise": true
+  },
+  "output_channels": [
+    "Tumor core",
+    "Whole tumor",
+    "Enhancing tumor"
+  ],
+  "output_label_convention": "ET(ch2)>=0.5 -> 4; else TC(ch0)>=0.5 -> 1; else WT(ch1)>=0.5 -> 2; else 0 (bundle Lambdad)",
+  "training_data": "BraTS 2018 Challenge Dataset (https://www.med.upenn.edu/sbia/brats2018/data.html)",
+  "reported_validation_dice": {
+    "val_mean_dice": 0.8518,
+    "val_mean_dice_tc": 0.8559,
+    "val_mean_dice_wt": 0.9026,
+    "val_mean_dice_et": 0.7905
+  },
+  "intended_use": "This is an example, not to be used for diagnostic purposes",
+  "bundle_monai_version": "1.4.0",
+  "bundle_pytorch_version": "2.4.0",
+  "license": "Apache-2.0 (bundle code/weights, see assets/monai_bundle/LICENSE)",
+  "registered_at_utc": "2026-12-04T15:17:11+00:00",
+  "checkpoint_sha256_matches_hf_lfs": true
+}

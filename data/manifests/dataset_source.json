@@ -1,0 +1,15 @@
+{
+  "source": "Hugging Face redistribution MedOtter/BraTS-TCGA (CC BY 3.0) - TCIA unreachable from this host",
+  "repository": "https://huggingface.co/datasets/MedOtter/BraTS-TCGA",
+  "revision": "adbd2a9ec15b665e2bb0105fcc08d25aa9069aae",
+  "subset": "dataset/lgg (BraTS-TCGA-LGG)",
+  "sha256_verification": {
+    "files_expected": 387,
+    "sha256_mismatch": [],
+    "missing": [],
+    "verified": true
+  },
+  "note": "Third-party mirror of the TCIA BraTS-TCGA-LGG NIfTI release; file-level SHA256 verified against the pinned mirror revision, not against the TCIA archive itself.",
+  "prepared_at_utc": "2026-12-04T15:15:50+00:00",
+  "dataset_dir": "data/raw/BraTS-TCGA-LGG"
+}

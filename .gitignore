@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/raw/
+data/processed/
+outputs/
+assets/monai_bundle/
+!assets/model_registry.json
+*.nii.gz
+*.stl
+.cache/
